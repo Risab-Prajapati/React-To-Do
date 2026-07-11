@@ -2,36 +2,36 @@ import "./App.css";
 import Header from "./header";
 import Content from "./content";
 import Footer from "./footer";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AddItem from "./AddItem";
 
 function App() {
-  const [items, setItems] = useState(JSON.parse(localStorage.getItem("List")));
-
+  const [items, setItems] = useState(
+    JSON.parse(localStorage.getItem("List")) || [],
+  );
   const [newItem, setNewItem] = useState("");
 
-  const setItemList = (list) => {
-    setItems(list);
-    localStorage.setItem("List", JSON.stringify(list));
-  };
+  useEffect(() => {
+    localStorage.setItem("List", JSON.stringify(items));
+  }, [items]);
 
   const addItem = (item) => {
     const id = items.length ? items[items.length - 1].id + 1 : 1;
     const myNewItem = { id, verified: false, item };
     const listItem = [...items, myNewItem];
-    setItemList(listItem);
+    setItems(listItem);
   };
 
   const handleCheck = (id) => {
     const listItem = items.map((item) =>
       item.id === id ? { ...item, verified: !item.verified } : item,
     );
-    setItemList(listItem);
+    setItems(listItem);
   };
 
   const handleDelete = (id) => {
     let listItem = items.filter((item) => item.id !== id);
-    setItemList(listItem);
+    setItems(listItem);
   };
 
   const handleSubmit = (e) => {

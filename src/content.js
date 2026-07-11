@@ -1,4 +1,4 @@
-import ItemList from "./itemList";
+import ItemList from "./ItemList";
 const Content = ({ items, handleDelete, handleCheck }) => {
   // const [name, setName] = useState("Bob");
   // let [num, setNum] = useState(0);
