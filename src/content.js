@@ -12,7 +12,7 @@ const Content = ({ items, handleDelete, handleCheck }) => {
   //   setNum(num + 1);
 
   return (
-    <main>
+    <>
       {/* <p>Hello {name}</p>
       <button onClick={changeName}>SetName</button>
       <p>{num}</p>
@@ -22,7 +22,7 @@ const Content = ({ items, handleDelete, handleCheck }) => {
         handleDelete={handleDelete}
         handleCheck={handleCheck}
       />
-    </main>
+    </>
   );
 };
 export default Content;

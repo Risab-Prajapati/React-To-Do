@@ -6,14 +6,34 @@ import { useState, useEffect } from "react";
 import AddItem from "./AddItem";
 
 function App() {
+  const API_URL = "http://localhost:3500/items";
+
   const [items, setItems] = useState(
     JSON.parse(localStorage.getItem("List")) || [],
   );
+
   const [newItem, setNewItem] = useState("");
+  const [fetchError, setFetchError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    localStorage.setItem("List", JSON.stringify(items));
-  }, [items]);
+    const fetchItems = async () => {
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw Error("Did not receive data");
+        const listItem = await response.json();
+        setItems(listItem);
+        setFetchError(null);
+      } catch (err) {
+        setFetchError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    setTimeout(() => {
+      fetchItems();
+    }, 2000);
+  }, []);
 
   const addItem = (item) => {
     const id = items.length ? items[items.length - 1].id + 1 : 1;
@@ -51,11 +71,20 @@ function App() {
         handleSubmit={handleSubmit}
       />
 
-      <Content
-        items={items}
-        handleDelete={handleDelete}
-        handleCheck={handleCheck}
-      />
+      <main>
+        {isLoading && <p>Loading items...</p>}
+        {fetchError && (
+          <p style={{ color: "red" }}>{`Error : ${fetchError}`}</p>
+        )}{" "}
+        {/*  If there is Fetch Error */}
+        {!fetchError && !isLoading && (
+          <Content
+            items={items}
+            handleDelete={handleDelete}
+            handleCheck={handleCheck}
+          />
+        )}
+      </main>
 
       <Footer desc="Copyright &copy; under section 201" />
     </div>
