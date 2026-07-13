@@ -63,7 +63,7 @@ function App() {
 
   return (
     <div className="App">
-      <Header title="Groceries List" />
+      <Header title="Grocery Lists" />
 
       <AddItem
         newItem={newItem}
